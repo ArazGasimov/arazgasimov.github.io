@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Araz Qasimov — games</title>
+<meta name="description" content="Small, calm mobile games by Araz Qasimov, an independent developer from Azerbaijan. Twinpane: a mirror logic puzzle for iPhone and Android.">
+<link rel="icon" type="image/png" href="twinpane/img/icon-256.png">
+<!-- Static page on purpose: no external scripts, fonts, analytics or cookies (keeps the privacy policy simple). -->
+<style>
+  :root { --bg:#FBF3EC; --fg:#2A2350; --muted:#625A86; --card:#ffffff; --line:#E6D9CE; --accent:#1E78C8; --warm:#F2662E; --cool:#1E96E0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1B1840; --fg:#F4F1FF; --muted:#B9B2E0; --card:#262158; --line:#3A3470; --accent:#8CCBFF; }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+  header { padding:48px 0 8px; }
+  header h1 { font-size:clamp(1.7rem, 4vw, 2.3rem); line-height:1.15; margin:0; letter-spacing:-.01em; }
+  header p { color:var(--muted); margin:8px 0 0; max-width:36em; }
+  .bar { height:6px; width:96px; border-radius:3px; margin:20px 0 0; background:linear-gradient(90deg, var(--warm) 0 50%, var(--cool) 50% 100%); }
+  h2 { font-size:1.05rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:40px 0 12px; font-weight:600; }
+  .game { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px; }
+  .head { display:flex; gap:20px; align-items:center; }
+  .head img { width:96px; height:96px; border-radius:22px; flex:none; box-shadow:0 4px 14px rgba(42,35,80,.15); }
+  .head h3 { margin:0; font-size:1.6rem; line-height:1.2; }
+  .head .sub { margin:2px 0 0; color:var(--muted); }
+  .tag { display:inline-block; margin-top:8px; font-size:.85rem; padding:2px 10px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .game > p { margin:20px 0 0; max-width:40em; }
+  .shots { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:12px; margin:24px 0 0; }
+  .shots img { width:100%; height:auto; aspect-ratio:9 / 16; object-fit:cover; border-radius:14px; border:1px solid var(--line); background:var(--line); display:block; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 0; }
+  .links a { text-decoration:none; color:var(--fg); border:1px solid var(--line); padding:8px 16px; border-radius:999px; font-weight:600; font-size:.95rem; }
+  .links a:hover, .links a:focus-visible { border-color:var(--accent); color:var(--accent); }
+  .links .soon { color:var(--muted); padding:8px 4px; font-size:.95rem; }
+  footer { color:var(--muted); font-size:.9rem; padding:40px 0 56px; }
+  footer a { color:var(--accent); }
+  @media (max-width:600px) {
+    header { padding-top:32px; }
+    .game { padding:18px; }
+    .head img { width:72px; height:72px; border-radius:17px; }
+    .shots { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Araz Qasimov — games</h1>
+    <p>Small, calm mobile games made by an independent developer from Azerbaijan.</p>
+    <div class="bar" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <h2>Games</h2>
+    <article class="game" id="twinpane">
+      <div class="head">
+        <img src="twinpane/img/icon-256.png" alt="Twinpane app icon" width="96" height="96">
+        <div>
+          <h3>Twinpane</h3>
+          <p class="sub">One swipe moves both twins</p>
+          <span class="tag">iPhone · Android · coming soon</span>
+        </div>
+      </div>
+      <p>A calm logic puzzle about two little beans on either side of a magic mirror. Every swipe moves both: the left twin goes where you swipe, the right twin moves as its reflection. Walls, pits and turn tiles pull them apart; bring both home together. 500 puzzles in 25 chapters and a new puzzle every day.</p>
+      <div class="shots">
+        <img src="twinpane/img/1-one-swipe.webp" alt="Screenshot: one swipe moves both twins" width="540" height="960" loading="lazy">
+        <img src="twinpane/img/3-turn.webp" alt="Screenshot: turn tiles change the mirror" width="540" height="960" loading="lazy">
+        <img src="twinpane/img/6-skins.webp" alt="Screenshot: skins for the twins" width="540" height="960" loading="lazy">
+        <img src="twinpane/img/8-map.webp" alt="Screenshot: chapter map" width="540" height="960" loading="lazy">
+      </div>
+      <div class="links">
+        <!-- TODO(owner): after release add the store links, e.g.
+             <a href="https://apps.apple.com/app/idNUMERIC_APPLE_ID">App Store</a>
+             <a href="https://play.google.com/store/apps/details?id=com.araz.twinpane">Google Play</a> -->
+        <span class="soon">Store links coming soon ·</span>
+        <a href="twinpane/support.html">Support</a>
+        <a href="twinpane/privacy.html">Privacy policy</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    © 2026 Araz Qasimov · <a href="twinpane/support.html">Contact &amp; support</a>
+  </footer>
+</div>
+</body>
+</html>

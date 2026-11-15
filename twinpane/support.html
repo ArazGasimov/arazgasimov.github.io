@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinpane Support</title>
+<meta name="description" content="How to play Twinpane, the mirror-twin puzzle game, and answers about purchases, ads, privacy choices, progress and hints.">
+<!-- DRAFT — REQUIRES LEGAL REVIEW before publishing (organization policy). App name filled in (Twinpane, 2026-11-15); SUPPORT_EMAIL is a placeholder.
+     Hosted copy: https://arazgasimov.github.io/twinpane/support.html (local repo E:/Projects/arazgasimov.github.io/twinpane/) — copy after every change.
+     No external scripts, fonts or trackers on purpose. Pictures are inline SVG in the game's palette. -->
+<style>
+  :root { --bg:#FBF3EC; --fg:#2A2350; --muted:#625A86; --card:#ffffff; --line:#E6D9CE; --accent:#1E78C8; --warn:#FFF1D6; --warnline:#E8C27A;
+          --floorA:#F7E0BC; --floorB:#DCEEF9; --wall:#6B5A9E; --pit:#2A2150; --turn:#6B4FE0; --twinA:#F2662E; --twinB:#1E96E0; --spine:#FFF8EE; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1B1840; --fg:#F4F1FF; --muted:#B9B2E0; --card:#262158; --line:#3A3470; --accent:#8CCBFF; --warn:#3A2F4E; --warnline:#8A6E3A;
+            --floorA:#8C7A62; --floorB:#5F7690; --spine:#CFC6E8; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 16px 64px; }
+  h1 { font-size:1.8rem; margin:0 0 4px; line-height:1.25; }
+  h2 { font-size:1.2rem; margin:32px 0 8px; }
+  h3 { font-size:1.05rem; margin:20px 0 4px; }
+  .muted { color:var(--muted); font-size:.95rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:16px 0; }
+  .draft { background:var(--warn); border:1px solid var(--warnline); border-radius:12px; padding:10px 16px; margin:12px 0; font-size:.95rem; }
+  .rules { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+  .rule { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
+  .rule svg { width:100%; height:auto; display:block; }
+  .rule p { margin:6px 0 0; font-size:.95rem; }
+  a { color:var(--accent); word-break:break-word; }
+  nav a { margin-right:12px; }
+  hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:10px 16px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  .floorA { fill:var(--floorA); } .floorB { fill:var(--floorB); } .spine { fill:var(--spine); stroke:#E8C27A; stroke-width:1; }
+  .wall { fill:var(--wall); } .pit { fill:var(--pit); } .turn { fill:var(--turn); }
+  .twA { fill:var(--twinA); } .twB { fill:var(--twinB); } .goalA { fill:none; stroke:var(--twinA); stroke-width:3; } .goalB { fill:none; stroke:var(--twinB); stroke-width:3; }
+  .arA { stroke:var(--twinA); stroke-width:3; fill:none; marker-end:url(#hA); } .arB { stroke:var(--twinB); stroke-width:3; fill:none; marker-end:url(#hB); }
+  .ink { fill:var(--fg); } .stroke { stroke:var(--fg); }
+</style>
+</head>
+<body>
+<main>
+  <nav class="muted"><a href="https://arazgasimov.github.io/">Araz Qasimov — games</a> · <a href="#en">English</a><a href="#az">Azərbaycanca</a><a href="#tr">Türkçe</a><a href="#ru">Русский</a> · <a href="privacy.html">Privacy</a></nav>
+
+  <div class="draft"><strong>Draft — requires review before publication.</strong> Remove this box after review.</div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="hA" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#F2662E"/></marker>
+      <marker id="hB" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E96E0"/></marker>
+      <!-- one bean: body + one eye -->
+      <g id="beanA"><path class="twA" d="M-13 8 C-13 -2 -9 -12 0 -12 C9 -12 13 -2 13 8 Z"/><ellipse class="ink" cx="3" cy="-2" rx="2" ry="3"/></g>
+      <g id="beanB"><path class="twB" d="M-13 8 C-13 -2 -9 -12 0 -12 C9 -12 13 -2 13 8 Z"/><ellipse class="ink" cx="-3" cy="-2" rx="2" ry="3"/></g>
+      <!-- a 3x2 half board: tiles 30px -->
+      <g id="halfA"><rect class="floorA" x="0" y="0" width="94" height="64" rx="6"/></g>
+      <g id="halfB"><rect class="floorB" x="0" y="0" width="94" height="64" rx="6"/></g>
+    </defs>
+  </svg>
+
+  <section id="en" lang="en">
+    <h1>Twinpane: Support</h1>
+    <p class="muted">Questions, problems or an inappropriate ad? Write to <strong>SUPPORT_EMAIL</strong>. Please include your device model, OS version and app version (shown in the App Store / Google Play app page or your device settings). We usually answer within a few days.</p>
+
+    <h2>The rules in pictures</h2>
+    <div class="rules">
+      <div class="rule">
+        <svg viewBox="0 0 220 80" role="img" aria-label="Swipe right: the orange twin moves right, the blue twin moves left like a reflection">
+          <use href="#halfA" x="6" y="8"/><rect class="spine" x="104" y="4" width="12" height="72" rx="3"/><use href="#halfB" x="120" y="8"/>
+          <use href="#beanA" x="56" y="44"/><path class="arA" d="M72 30 L94 30"/>
+          <use href="#beanB" x="164" y="44"/><path class="arB" d="M148 30 L126 30"/>
+        </svg>
+        <p><strong>One swipe moves both.</strong> The orange twin goes the way you swipe; the blue twin moves as its mirror image.</p>
+      </div>
+      <div class="rule">
+        <svg viewBox="0 0 220 80" role="img" aria-label="A wall blocks the orange twin while the blue twin keeps moving">
+          <use href="#halfA" x="6" y="8"/><rect class="spine" x="104" y="4" width="12" height="72" rx="3"/><use href="#halfB" x="120" y="8"/>
+          <rect class="wall" x="18" y="22" width="22" height="30" rx="4"/>
+          <use href="#beanA" x="60" y="44"/><path class="stroke" d="M44 20 L50 26 M50 20 L44 26" stroke-width="3"/>
+          <use href="#beanB" x="150" y="44"/><path class="arB" d="M166 30 L190 30"/>
+        </svg>
+        <p><strong>Walls split you up.</strong> A twin that bumps into a wall stays put; the other one still moves. Use this to line them up.</p>
+      </div>
+      <div class="rule">
+        <svg viewBox="0 0 220 80" role="img" aria-label="A dark pit: falling in restarts the try">
+          <use href="#halfA" x="6" y="8"/><rect class="spine" x="104" y="4" width="12" height="72" rx="3"/><use href="#halfB" x="120" y="8"/>
+          <ellipse class="pit" cx="34" cy="40" rx="15" ry="13"/><use href="#beanA" x="76" y="44"/><path class="arA" d="M62 30 L52 30"/>
+          <use href="#beanB" x="160" y="44"/>
+        </svg>
+        <p><strong>Mind the gaps.</strong> Falling into a pit ends the try; you start again at once. Undo is always there.</p>
+      </div>
+      <div class="rule">
+        <svg viewBox="0 0 220 80" role="img" aria-label="A purple turn tile changes how the mirror works">
+          <use href="#halfA" x="6" y="8"/><rect class="spine" x="104" y="4" width="12" height="72" rx="3"/><use href="#halfB" x="120" y="8"/>
+          <rect class="turn" x="40" y="26" width="26" height="26" rx="5"/><path d="M47 39 a6 6 0 1 1 6 6" stroke="#fff" stroke-width="2.5" fill="none"/>
+          <use href="#beanB" x="160" y="44"/><path d="M110 10 l0 60" stroke="#6B4FE0" stroke-width="3" stroke-dasharray="4 4"/>
+        </svg>
+        <p><strong>Turn the mirror.</strong> Stepping on a purple turn tile changes how the blue twin follows. The badge at the top shows the current mode.</p>
+      </div>
+      <div class="rule">
+        <svg viewBox="0 0 220 80" role="img" aria-label="Both twins on their glowing goals: level complete">
+          <use href="#halfA" x="6" y="8"/><rect class="spine" x="104" y="4" width="12" height="72" rx="3"/><use href="#halfB" x="120" y="8"/>
+          <circle class="goalA" cx="56" cy="40" r="17"/><use href="#beanA" x="56" y="46"/>
+          <polygon class="goalB" points="164,22 180,31 180,49 164,58 148,49 148,31"/><use href="#beanB" x="164" y="46"/>
+        </svg>
+        <p><strong>Both home together.</strong> The level is solved when both twins stand on their goals after the same swipe. Finish within par for three stars.</p>
+      </div>
+    </div>
+    <p class="muted">Later worlds add crates to push, ice that slides, keys and doors, plates and bridges, one-way arrows, crumbling tiles, gates and crystal shards. Each world's first level shows the new idea without words.</p>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>How do I restore my purchases?</summary>
+      <p>Open <strong>Settings &gt; Restore purchases</strong> (also in <strong>Shop &gt; Coins</strong>). Use the same Apple ID or Google account you bought with. "Remove Ads" comes back on every device with that account. Coin packs are used up when bought and cannot be restored; coins already in your game stay there.</p></details>
+    <details><summary>What exactly does "Remove Ads" do?</summary>
+      <p>It is a one-time purchase. It stops the full-screen ads between levels, and it adds 1,500 coins (once) and the Gilded Pair skin. Reward videos (double coins, free hint, daily gift) stay available because you choose when to watch them; they are never required.</p></details>
+    <details><summary>When do ads appear?</summary>
+      <p>Reward videos appear only when you tap a video button. From chapter 2, a short ad can appear after you tap "Next" on some wins (at most every third win, with a few minutes between ads). Never in the daily puzzle, never after a failed try, and never in the first minutes of a session.</p></details>
+    <details><summary>How do I change my privacy or consent choices for ads?</summary>
+      <p>Open <strong>Settings &gt; Privacy &amp; ads</strong>. Where the law requires it (for example in the EEA, UK, Switzerland and some US states) this opens Google's privacy options, where you can change consent at any time. On iPhone, tracking permission is in iOS <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong>. On Android you can reset or delete your advertising ID in Android Settings. Your choice never changes the game. Details: <a href="privacy.html">Privacy Policy</a>.</p></details>
+    <details><summary>I lost my progress. Can you restore it?</summary>
+      <p>Progress, coins and skins are stored only on your device; there is no account or cloud save, so we cannot see or restore them. They survive app updates. Deleting the app, clearing its data, or moving to a new phone starts a new game (restore "Remove Ads" with Restore purchases). If progress disappeared without that, please write to us with your device model and app version.</p></details>
+    <details><summary>What are boosters (hints)?</summary>
+      <p>Boosters cost coins, which you earn by playing. <strong>Next move</strong> and <strong>Next 3 moves</strong> show the start of the solution and keep three stars possible. <strong>Road</strong> draws both twins' full paths, <strong>Guide</strong> lights the right button for every move, and <strong>Freeze</strong> holds one twin still for one swipe; these three limit that level to two stars. Coins are never charged when no solution exists from where you stand; then a restart is suggested. The daily puzzle allows only the small hints.</p></details>
+    <details><summary>Are skins pay-to-win?</summary>
+      <p>No. Skins change only how the twins, the trail, the mirror glass and the frame look. They never change the puzzle.</p></details>
+    <details><summary>How does the daily puzzle work?</summary>
+      <p>Everyone gets the same new puzzle each day (by UTC date). It is easier early in the week and harder at the weekend. Solve it on consecutive days to grow your streak; a free shield each week protects one missed day.</p></details>
+    <details><summary>I saw an inappropriate ad.</summary>
+      <p>Use <strong>Settings &gt; Report an ad</strong> or write to SUPPORT_EMAIL with a short description and, if possible, a screenshot.</p></details>
+    <details><summary>Does the game work offline?</summary>
+      <p>Yes. All levels and the daily puzzle work without an internet connection. Ads and purchases need a connection, so video buttons are hidden while offline.</p></details>
+  </section>
+
+  <hr>
+
+  <section id="az" lang="az">
+    <h2>Azərbaycanca (qısa)</h2>
+    <p>Sual və ya problem: <strong>SUPPORT_EMAIL</strong>. Cihaz modelini, sistem və tətbiq versiyasını yazın.</p>
+    <ul>
+      <li><strong>Qaydalar:</strong> bir sürüşdürmə hər iki əkizi hərəkət etdirir; sağ əkiz güzgü əksi kimi gedir. Divar bir əkizi saxlayır. Çuxura düşmək cəhdi bitirir. Bənövşəyi xana güzgünün rejimini dəyişir. Hər iki əkiz eyni anda hədəfdə olanda səviyyə keçilir.</li>
+      <li><strong>Alışları bərpa et:</strong> Ayarlar &gt; Alışları bərpa et (və ya Mağaza &gt; Sikkələr). Eyni Apple/Google hesabından istifadə edin. Sikkə paketləri bərpa olunmur.</li>
+      <li><strong>"Reklamı sil":</strong> səviyyələr arasındakı reklamı dayandırır, bir dəfə 1 500 sikkə və Gilded Pair görünüşü verir. Mükafatlı videolar istəyə bağlı qalır.</li>
+      <li><strong>Məxfilik seçimləri:</strong> Ayarlar &gt; Məxfilik və reklam. iPhone-da izləmə: iOS Ayarlar &gt; Məxfilik və Təhlükəsizlik &gt; İzləmə.</li>
+      <li><strong>İrəliləyiş:</strong> yalnız cihazda saxlanılır; tətbiqi silsəniz, bərpa edə bilmərik.</li>
+      <li><strong>Boosterlər:</strong> sikkə ilə alınır. "Növbəti gediş" və "Növbəti 3 gediş" üç ulduza mane olmur; "Yol", "Bələdçi" və "Dondur" səviyyəni iki ulduzla məhdudlaşdırır.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="tr" lang="tr">
+    <h2>Türkçe (kısa)</h2>
+    <p>Soru veya sorun: <strong>SUPPORT_EMAIL</strong>. Cihaz modelini, sistem ve uygulama sürümünü yazın.</p>
+    <ul>
+      <li><strong>Kurallar:</strong> tek kaydırma iki ikizi de hareket ettirir; sağdaki ikiz ayna görüntüsü gibi gider. Duvar bir ikizi durdurur. Çukura düşmek denemeyi bitirir. Mor kare aynanın modunu değiştirir. İki ikiz aynı anda hedefteyse bölüm biter.</li>
+      <li><strong>Satın alımları geri yükle:</strong> Ayarlar &gt; Satın alımları geri yükle (veya Mağaza &gt; Jetonlar). Aynı Apple/Google hesabını kullanın. Jeton paketleri geri yüklenmez.</li>
+      <li><strong>"Reklamları kaldır":</strong> bölümler arasındaki reklamları durdurur, bir kez 1.500 jeton ve Gilded Pair görünümü verir. Ödüllü videolar isteğe bağlı kalır.</li>
+      <li><strong>Gizlilik seçimleri:</strong> Ayarlar &gt; Gizlilik ve reklamlar. iPhone'da izleme: iOS Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme.</li>
+      <li><strong>İlerleme:</strong> yalnızca cihazda saklanır; uygulamayı silerseniz geri getiremeyiz.</li>
+      <li><strong>Güçlendiriciler:</strong> jetonla alınır. "Sonraki hamle" ve "Sonraki 3 hamle" üç yıldızı engellemez; "Yol", "Rehber" ve "Dondur" bölümü iki yıldızla sınırlar.</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section id="ru" lang="ru">
+    <h2>Русский (кратко)</h2>
+    <p>Вопросы и проблемы: <strong>SUPPORT_EMAIL</strong>. Укажите модель устройства, версию системы и приложения.</p>
+    <ul>
+      <li><strong>Правила:</strong> один свайп двигает обоих близнецов; правый движется как зеркальное отражение. Стена останавливает одного близнеца. Падение в яму завершает попытку. Фиолетовая плитка меняет режим зеркала. Уровень пройден, когда оба стоят на целях одновременно.</li>
+      <li><strong>Восстановить покупки:</strong> Настройки &gt; Восстановить покупки (или Магазин &gt; Монеты). Используйте тот же аккаунт Apple/Google. Наборы монет не восстанавливаются.</li>
+      <li><strong>«Убрать рекламу»:</strong> отключает рекламу между уровнями, один раз даёт 1 500 монет и облик Gilded Pair. Видео за награду остаются по желанию.</li>
+      <li><strong>Настройки конфиденциальности:</strong> Настройки &gt; Конфиденциальность и реклама. Отслеживание на iPhone: Настройки iOS &gt; Конфиденциальность и безопасность &gt; Отслеживание.</li>
+      <li><strong>Прогресс:</strong> хранится только на устройстве; после удаления приложения мы не можем его восстановить.</li>
+      <li><strong>Бустеры:</strong> покупаются за монеты. «Следующий ход» и «Следующие 3 хода» не мешают трём звёздам; «Дорога», «Подсказчик» и «Заморозка» ограничивают уровень двумя звёздами.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
