@@ -1,7 +1,7 @@
 # arazgasimov.github.io — developer saytı
 
 Bu qovluq **https://arazgasimov.github.io** ünvanında açılacaq sadə developer saytıdır (GitHub Pages, "user site").
-Lokal hazırlanıb: `git init` edilib, **remote yoxdur, heç nə push edilməyib**.
+Lokal hazırlanıb: `git init` (branch `main`) + ilk lokal commit edilib, **remote yoxdur, heç nə push edilməyib**.
 
 ## Tərkib
 
@@ -25,11 +25,10 @@ Hüquqi səhifələrin mənbəyi oyunun reposundadır: `E:\Projects\twinfold\leg
 ## Necə dərc etmək
 
 1. GitHub-da (hesab **ArazGasimov**) **public** repo yarat, adı dəqiq: **`arazgasimov.github.io`** (README, .gitignore, lisenziya əlavə etmə — boş repo).
-2. Bu qovluqda:
+2. Bu qovluqda (yuxarıdakı 1–2-ci addımların dəyişikliklərini commit et, sonra push):
    ```
    git add -A
-   git commit -m "Developer site: Twinpane, privacy, support, app-ads.txt"
-   git branch -M main
+   git commit -m "Publisher ID, support e-mail, effective date"
    git remote add origin https://github.com/ArazGasimov/arazgasimov.github.io.git
    git push -u origin main
    ```
