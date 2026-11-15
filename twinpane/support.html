@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twinpane Support</title>
 <meta name="description" content="How to play Twinpane, the mirror-twin puzzle game, and answers about purchases, ads, privacy choices, progress and hints.">
-<!-- DRAFT — REQUIRES LEGAL REVIEW before publishing (organization policy). App name filled in (Twinpane, 2026-11-15); SUPPORT_EMAIL is a placeholder.
+<!-- DRAFT — REQUIRES LEGAL REVIEW before publishing (organization policy). App name filled in (Twinpane, 2026-11-15). The all-caps support-email token is a placeholder: replace every one and
+     remove the Draft box; `node tools/check-release.mjs --store` (and every ADS_MODE=live build) fails until then.
+     The in-app "Report an ad" row opens #contact when the app has no support email (src/ui/settings.ts).
      Hosted copy: https://arazgasimov.github.io/twinpane/support.html (local repo E:/Projects/arazgasimov.github.io/twinpane/) — copy after every change.
      No external scripts, fonts or trackers on purpose. Pictures are inline SVG in the game's palette. -->
 <style>
@@ -42,7 +44,7 @@
 </head>
 <body>
 <main>
-  <nav class="muted"><a href="https://arazgasimov.github.io/">Araz Qasimov — games</a> · <a href="#en">English</a><a href="#az">Azərbaycanca</a><a href="#tr">Türkçe</a><a href="#ru">Русский</a> · <a href="privacy.html">Privacy</a></nav>
+  <nav class="muted"><a href="https://arazgasimov.github.io/">Araz Qasimov — games</a> · <a href="#contact">Contact</a><a href="#en">English</a><a href="#az">Azərbaycanca</a><a href="#tr">Türkçe</a><a href="#ru">Русский</a> · <a href="privacy.html">Privacy</a></nav>
 
   <div class="draft"><strong>Draft — requires review before publication.</strong> Remove this box after review.</div>
 
@@ -61,7 +63,12 @@
 
   <section id="en" lang="en">
     <h1>Twinpane: Support</h1>
-    <p class="muted">Questions, problems or an inappropriate ad? Write to <strong>SUPPORT_EMAIL</strong>. Please include your device model, OS version and app version (shown in the App Store / Google Play app page or your device settings). We usually answer within a few days.</p>
+    <div class="card" id="contact">
+      <h2 style="margin-top:0">Contact</h2>
+      <p>Email: <strong><a href="mailto:SUPPORT_EMAIL">SUPPORT_EMAIL</a></strong></p>
+      <p><strong>Report an ad:</strong> if you saw an inappropriate or broken ad, write to this address with a short description of the ad (what it showed, when) and, if possible, a screenshot.</p>
+      <p>Also for questions, purchase problems and privacy requests. Please include your device model, OS version and app version (shown in the App Store / Google Play app page or your device settings). We usually answer within a few days.</p>
+    </div>
 
     <h2>The rules in pictures</h2>
     <div class="rules">
@@ -127,7 +134,7 @@
     <details><summary>How does the daily puzzle work?</summary>
       <p>Everyone gets the same new puzzle each day (by UTC date). It is easier early in the week and harder at the weekend. Solve it on consecutive days to grow your streak; a free shield each week protects one missed day.</p></details>
     <details><summary>I saw an inappropriate ad.</summary>
-      <p>Use <strong>Settings &gt; Report an ad</strong> or write to SUPPORT_EMAIL with a short description and, if possible, a screenshot.</p></details>
+      <p>Use <strong>Settings &gt; Report an ad</strong> or write to the address under <a href="#contact">Contact</a> with a short description and, if possible, a screenshot.</p></details>
     <details><summary>Does the game work offline?</summary>
       <p>Yes. All levels and the daily puzzle work without an internet connection. Ads and purchases need a connection, so video buttons are hidden while offline.</p></details>
   </section>
