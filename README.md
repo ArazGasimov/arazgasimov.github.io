@@ -1,7 +1,7 @@
 # arazgasimov.github.io — developer saytı
 
 Bu qovluq **https://arazgasimov.github.io** ünvanında açılacaq sadə developer saytıdır (GitHub Pages, "user site").
-Lokal hazırlanıb: `git init` (branch `main`) + ilk lokal commit edilib, **remote yoxdur, heç nə push edilməyib**.
+Public repo `ArazGasimov/arazgasimov.github.io`, GitHub Pages `main` / root (2026-12-01 dərc edilib). Twinpane hüquqi səhifələri dolu (support email, qüvvəyə minmə tarixi 1 dekabr 2026). Qalıb: `app-ads.txt`-də AdMob publisher ID.
 
 ## Tərkib
 
